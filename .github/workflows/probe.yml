@@ -1,0 +1,16 @@
+name: probe
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p probe
+          curl -sL -A "Mozilla/5.0" https://j-net21.smrj.go.jp/snavi/ -o probe/snavi.html
+          curl -sL -A "Mozilla/5.0" "https://j-net21.smrj.go.jp/snavi/support/support.xml" -o probe/support.xml
+          ls -la probe
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add probe; git commit -m probe; git push
