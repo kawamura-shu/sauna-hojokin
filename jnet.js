@@ -3,15 +3,20 @@
 const fs = require("fs");
 
 const RSS = process.env.JNET_RSS || "https://j-net21.smrj.go.jp/snavi/support/support.xml";
-const KEEP_NO_DEADLINE_DAYS = 90; // 締切が書かれていないものを残す日数
+const SEARCH = process.env.JNET_SEARCH || "https://j-net21.smrj.go.jp/snavi2/results.php";
+const KEEP_NO_DEADLINE_DAYS = 90;
+const BACKFILL_EVERY_H = 20; // 都道府県別検索での総ざらいは1日1回
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const UA = { "user-agent": "sauna-subsidy-board/1.0 (+https://github.com/kawamura-shu/sauna-hojokin)" };
+const toISO = (y, m, d) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`; // 締切が書かれていないものを残す日数
 
 // サウナ提案に関係する事業者向けのものだけ残す
 const RELATED = [
   [/サウナ|浴場|銭湯|温泉/, "サウナ専用"],
   [/旅館|ホテル|宿泊|民泊|観光|インバウンド|集客施設/, "観光・宿泊"],
-  [/設備|省力化|店舗|改装|改修|リフォーム|創業|起業|新事業|新分野|販路|空き店舗|開業|事業拡大|生産性|DX|機械|商工会|商工会議所/, "設備・販路"],
+  [/設備|省力化|店舗|改装|改修|リフォーム|創業|起業|新事業|新分野|販路|空き店舗|開業|事業拡大|生産性|DX|機械|商工会|商工会議所|省エネ|再エネ|賃上げ|メニュー開発|商品開発|デジタル|IT化|経営強化/, "設備・販路"],
 ];
-const EXCLUDE = /住宅|住まい|結婚|出産|子育て|農業|農産|漁業|林業|畜産|奨学|家庭|個人向け|市民向け|医療|介護|障害|融資|利子補給|保証料|セミナー|研修|資格|雇用|採用|人材|保健|衛生施設|精神|米価|物価高騰対策|燃料|電気代|国庫補助金/;
+const EXCLUDE = /住宅|住まい|結婚|出産|子育て|農業|農産|漁業|林業|畜産|奨学|家庭|個人向け|市民向け|医療|介護|障害|融資|利子補給|保証料|セミナー|研修|資格|雇用|採用|人材|保健|衛生施設|精神|米価|物価高騰対策|燃料|電気代|国庫補助金|農家|肥料|利子|防災|イベント|健康経営|外国人材|福祉|保育/;
 
 const z2h = (s) => s.replace(/[０-９．，]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
 const pick = (xml, tag) => {
@@ -47,18 +52,97 @@ function parseCap(text) {
   return Math.round(n * (m[2] === "億" ? 1e8 : m[2] === "万" ? 1e4 : 1));
 }
 
-function classify(text) {
+function classify(text, tags = "") {
   if (EXCLUDE.test(text) && !/サウナ|浴場|銭湯|温泉|旅館/.test(text)) return null;
-  for (const [re, cat] of RELATED) if (re.test(text)) return cat;
+  for (const [re, cat] of RELATED) if (re.test(text + " " + tags)) return cat;
   return null;
 }
 
 const cleanTitle = (t) => t.replace(/^【.+?】\s*補助金・助成金\s*[：:]\s*/, "").replace(/^「|」$/g, "").trim();
 
+// 検索結果1ページ分を読む
+function parseResults(html) {
+  const out = [];
+  for (const [, a] of html.matchAll(/<article class="pickup-item">([\s\S]*?)<\/article>/g)) {
+    const attr = (n) => decode((a.match(new RegExp(`data-${n}="([^"]*)"`)) || [, ""])[1]);
+    const dd = (label) => decode(((a.match(new RegExp(`<dt>${label}：</dt>\\s*<dd>([\\s\\S]*?)</dd>`)) || [, ""])[1]).replace(/<[^>]+>/g, "").trim());
+    const id = attr("id");
+    if (!id) continue;
+    const period = z2h(dd("募集期間"));
+    const ds = [...period.matchAll(/(20\d\d)年(\d+)月(\d+)日/g)].map((m) => toISO(+m[1], +m[2], +m[3]));
+    const startOnly = /～\s*$/.test(period) || (ds.length === 1 && /^\s*20/.test(period) && !/～\s*20/.test(period));
+    out.push({
+      id: "jnet-" + id,
+      rawTitle: attr("title"),
+      tags: attr("category"),
+      region: attr("region"),
+      org: dd("実施機関"),
+      start: ds.length === 2 || startOnly ? ds[0] : null,
+      end: ds.length === 2 ? ds[1] : !startOnly && ds.length === 1 ? ds[0] : null,
+      url: `https://j-net21.smrj.go.jp/snavi/articles/${id}`,
+    });
+  }
+  const last = +((html.match(/page=(\d+)[^"]*navitype=is-control\+nav-last/) || [, 1])[1]);
+  return { items: out, last };
+}
+
+// 記事ページから上限額と概要を拾う
+async function readArticle(url) {
+  try {
+    const r = await fetch(url, { signal: AbortSignal.timeout(20000), headers: UA });
+    const t = decode((await r.text()).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
+    const i = t.search(/補助金・助成金[：:]/);
+    const body = i >= 0 ? t.slice(i, i + 1500) : "";
+    return { cap: parseCap(body), summary: body.replace(/^補助金・助成金[：:]\s*「[^」]*」\s*/, "").slice(0, 160) };
+  } catch { return { cap: null, summary: "" }; }
+}
+
+// 47都道府県の「募集中」を総ざらいする
+async function backfill(store, now) {
+  let added = 0, details = 0;
+  for (let p = 1; p <= 47; p++) {
+    const code = String(p).padStart(2, "0");
+    for (let page = 1, last = 1; page <= last && page <= 10; page++) {
+      const q = `?search_exec=1&category=2&prefecture%5B%5D=${code}&period=1&displaycount=30&page=${page}`;
+      let html;
+      try {
+        const r = await fetch(SEARCH + q, { signal: AbortSignal.timeout(30000), headers: UA });
+        html = await r.text();
+      } catch (e) { console.log(`[J-Net21] ${code} 取得失敗 ${e.message}`); break; }
+      const res = parseResults(html);
+      last = res.last;
+      for (const it of res.items) {
+        if (store[it.id]) { if (it.end) store[it.id].end = it.end; if (it.start) store[it.id].start = it.start; continue; }
+        const title = cleanTitle(it.rawTitle);
+        const cat = classify(`${title} ${it.org}`, it.tags);
+        if (!cat) continue;
+        const extra = details < 150 ? await readArticle(it.url) : { cap: null, summary: "" };
+        details++;
+        const text = `${title} ${it.org} ${extra.summary}`;
+        store[it.id] = {
+          id: it.id, title,
+          institution: it.org + (/商工会議所/.test(text) && !/商工会議所/.test(it.org) ? "（商工会議所経由）" : /商工会/.test(text) && !/商工会/.test(it.org) ? "（商工会経由）" : ""),
+          area: it.region, cap: extra.cap, start: it.start, end: it.end, url: it.url,
+          keyword: "J-Net21", source: "jnet", cat, summary: extra.summary, firstSeen: now.toISOString(),
+        };
+        added++;
+        await sleep(300);
+      }
+      await sleep(800);
+    }
+  }
+  console.log(`[J-Net21] 都道府県別の総ざらい 新規${added}件`);
+}
+
 async function refreshJnet(storeFile) {
   let store = {};
   try { store = JSON.parse(fs.readFileSync(storeFile, "utf8")); } catch {}
   const now = new Date();
+  const meta = store._meta || {};
+  delete store._meta;
+  if (!meta.lastBackfill || (now - new Date(meta.lastBackfill)) / 36e5 > BACKFILL_EVERY_H) {
+    try { await backfill(store, now); meta.lastBackfill = now.toISOString(); } catch (e) { console.log("[J-Net21] 総ざらい失敗", e.message); }
+  }
   const res = await fetch(RSS, { signal: AbortSignal.timeout(30000), headers: { "user-agent": "sauna-subsidy-board/1.0" } });
   if (!res.ok) throw new Error(`J-Net21 HTTP ${res.status}`);
   const xml = await res.text();
@@ -77,7 +161,7 @@ async function refreshJnet(storeFile) {
     store[id] = {
       id,
       title: cleanTitle(title),
-      institution: org + (/商工会議所/.test(text) ? "（商工会議所）" : /商工会/.test(text) ? "（商工会）" : ""),
+      institution: org + (/商工会議所/.test(text) ? "（商工会議所経由）" : /商工会/.test(text) ? "（商工会経由）" : ""),
       area: pref || "",
       cap: parseCap(desc),
       start: null,
@@ -102,9 +186,9 @@ async function refreshJnet(storeFile) {
     const tooOld = !x.end && (now - new Date(x.firstSeen)) / 864e5 > KEEP_NO_DEADLINE_DAYS;
     if ((x.end && x.end < today) || tooOld) delete store[id];
   }
-  fs.writeFileSync(storeFile, JSON.stringify(store, null, 1));
+  fs.writeFileSync(storeFile, JSON.stringify({ _meta: meta, ...store }, null, 1));
   console.log(`[J-Net21] 新規${added}件 / 保存中${Object.keys(store).length}件`);
   return Object.values(store);
 }
 
-module.exports = { refreshJnet, parseDeadline, parseCap, classify };
+module.exports = { refreshJnet, parseDeadline, parseCap, classify, parseResults };
