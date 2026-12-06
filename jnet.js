@@ -11,7 +11,7 @@ const RELATED = [
   [/旅館|ホテル|宿泊|民泊|観光|インバウンド|集客施設/, "観光・宿泊"],
   [/設備|省力化|店舗|改装|改修|リフォーム|創業|起業|新事業|新分野|販路|空き店舗|開業|事業拡大|生産性|DX|機械|商工会|商工会議所/, "設備・販路"],
 ];
-const EXCLUDE = /住宅|住まい|結婚|出産|子育て|農業|農産|漁業|林業|畜産|奨学|家庭|個人向け|市民向け|医療|介護|障害|融資|利子補給|保証料|セミナー|研修|資格|雇用|採用|人材/;
+const EXCLUDE = /住宅|住まい|結婚|出産|子育て|農業|農産|漁業|林業|畜産|奨学|家庭|個人向け|市民向け|医療|介護|障害|融資|利子補給|保証料|セミナー|研修|資格|雇用|採用|人材|保健|衛生施設|精神|米価|物価高騰対策|燃料|電気代|国庫補助金/;
 
 const z2h = (s) => s.replace(/[０-９．，]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
 const pick = (xml, tag) => {
@@ -53,6 +53,8 @@ function classify(text) {
   return null;
 }
 
+const cleanTitle = (t) => t.replace(/^【.+?】\s*補助金・助成金\s*[：:]\s*/, "").replace(/^「|」$/g, "").trim();
+
 async function refreshJnet(storeFile) {
   let store = {};
   try { store = JSON.parse(fs.readFileSync(storeFile, "utf8")); } catch {}
@@ -74,7 +76,7 @@ async function refreshJnet(storeFile) {
     const org = (title.match(/^【(.+?)】/) || [, pref])[1];
     store[id] = {
       id,
-      title: title.replace(/^【.+?】\s*補助金・助成金[：:]\s*/, "").replace(/^「|」$/g, ""),
+      title: cleanTitle(title),
       institution: org + (/商工会議所/.test(text) ? "（商工会議所）" : /商工会/.test(text) ? "（商工会）" : ""),
       area: pref || "",
       cap: parseCap(desc),
@@ -88,6 +90,11 @@ async function refreshJnet(storeFile) {
       firstSeen: now.toISOString(),
     };
     added++;
+  }
+  // 保存済みのものにも最新の除外条件と見出し整形をかけ直す
+  for (const [id, x] of Object.entries(store)) {
+    x.title = cleanTitle(x.title);
+    if (!classify(`${x.title} ${x.summary || ""}`)) delete store[id];
   }
   // 締切を過ぎたもの、締切不明で古くなったものを削除
   const today = now.toISOString().slice(0, 10);
