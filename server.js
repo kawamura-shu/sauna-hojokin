@@ -33,6 +33,9 @@ const KEYWORDS = [
   ["施設整備", "観光・宿泊"],
 ];
 
+// サウナ提案に関係ないもの・申請受付ではないものを除外
+const EXCLUDE = /報告|交付申請|\d+次締切|工場|倉庫|オフィス|緑化|雇用創出|農業|漁業|林業|研究開発|輸出|M&A|事業承継/;
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function getJSON(url) {
@@ -62,6 +65,7 @@ async function refreshLive() {
       const j = await searchJGrants(kw);
       for (const s of j.result || []) {
         if (seen.has(s.id)) continue;
+        if (EXCLUDE.test(s.title || s.name || "")) continue;
         seen.set(s.id, {
           id: s.id,
           title: s.title || s.name,
