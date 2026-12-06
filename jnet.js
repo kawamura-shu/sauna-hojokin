@@ -48,7 +48,7 @@ function parseCap(text) {
 }
 
 function classify(text) {
-  if (EXCLUDE.test(text) && !/サウナ|浴場|温泉|旅館|宿泊|観光/.test(text)) return null;
+  if (EXCLUDE.test(text) && !/サウナ|浴場|銭湯|温泉|旅館/.test(text)) return null;
   for (const [re, cat] of RELATED) if (re.test(text)) return cat;
   return null;
 }
