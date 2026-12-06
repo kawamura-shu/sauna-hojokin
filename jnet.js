@@ -58,7 +58,7 @@ function classify(text, tags = "") {
   return null;
 }
 
-const cleanTitle = (t) => t.replace(/^【.+?】\s*補助金・助成金\s*[：:]\s*/, "").replace(/^「|」$/g, "").trim();
+const cleanTitle = (t) => t.replace(/^(【.+?】)?\s*補助金・助成金\s*[：:]\s*/, "").replace(/^「|」$/g, "").trim();
 
 // 検索結果1ページ分を読む
 function parseResults(html) {
@@ -91,9 +91,11 @@ async function readArticle(url) {
   try {
     const r = await fetch(url, { signal: AbortSignal.timeout(20000), headers: UA });
     const t = decode((await r.text()).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
-    const i = t.search(/補助金・助成金[：:]/);
-    const body = i >= 0 ? t.slice(i, i + 1500) : "";
-    return { cap: parseCap(body), summary: body.replace(/^補助金・助成金[：:]\s*「[^」]*」\s*/, "").slice(0, 160) };
+    const i = t.indexOf("実施機関からのお知らせ");
+    const body = i >= 0 ? t.slice(i + 11, i + 1600) : "";
+    const end = body.search(/詳細情報を見る|お気に入り登録|関連する支援情報/);
+    const main = (end > 0 ? body.slice(0, end) : body).trim();
+    return { cap: parseCap(main), summary: main.slice(0, 160) };
   } catch { return { cap: null, summary: "" }; }
 }
 
@@ -123,7 +125,7 @@ async function backfill(store, now) {
           id: it.id, title,
           institution: it.org + (/商工会議所/.test(text) && !/商工会議所/.test(it.org) ? "（商工会議所経由）" : /商工会/.test(text) && !/商工会/.test(it.org) ? "（商工会経由）" : ""),
           area: it.region, cap: extra.cap, start: it.start, end: it.end, url: it.url,
-          keyword: "J-Net21", source: "jnet", cat, summary: extra.summary, firstSeen: now.toISOString(),
+          keyword: "J-Net21", source: "jnet", cat, tags: it.tags, summary: extra.summary, firstSeen: now.toISOString(),
         };
         added++;
         await sleep(300);
@@ -178,7 +180,8 @@ async function refreshJnet(storeFile) {
   // 保存済みのものにも最新の除外条件と見出し整形をかけ直す
   for (const [id, x] of Object.entries(store)) {
     x.title = cleanTitle(x.title);
-    if (!classify(`${x.title} ${x.summary || ""}`)) delete store[id];
+    const c = classify(`${x.title} ${x.institution || ""}`, `${x.tags || ""} ${x.summary || ""}`);
+    if (!c) delete store[id]; else x.cat = c;
   }
   // 締切を過ぎたもの、締切不明で古くなったものを削除
   const today = now.toISOString().slice(0, 10);
