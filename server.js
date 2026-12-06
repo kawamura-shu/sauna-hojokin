@@ -16,6 +16,8 @@ const JGRANTS = process.env.JGRANTS_BASE || "https://api.jgrants-portal.go.jp/ex
 const LIVE_TTL = 30 * 60 * 1000;          // jGrants 再取得の間隔
 const WATCH_EVERY = 6 * 60 * 60 * 1000;   // 公式ページ巡回の間隔
 const DIR = __dirname;
+const { refreshJnet } = require("./jnet.js");
+const JNET_FILE = process.env.JNET_FILE || path.join(DIR, "jnet-store.json");
 const STATE_FILE = process.env.WATCH_FILE || path.join(DIR, "watch-state.json");
 
 // jGrants の検索語と、画面上の分類。ここを増やせば対象が広がります
@@ -83,6 +85,11 @@ async function refreshLive() {
       errors.push(`${kw}: ${e.message}`);
     }
     await sleep(400); // 公開APIに負荷をかけないよう間隔をあける
+  }
+  try {
+    for (const x of await refreshJnet(JNET_FILE)) if (!seen.has(x.id)) seen.set(x.id, x);
+  } catch (e) {
+    errors.push(`J-Net21: ${e.message}`);
   }
   liveCache = { fetchedAt: Date.now(), items: [...seen.values()], errors };
   console.log(`[jGrants] ${liveCache.items.length}件取得 ${errors.length ? "エラー: " + errors.join(", ") : ""}`);

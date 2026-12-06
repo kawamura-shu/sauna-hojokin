@@ -102,12 +102,18 @@ dl{display:grid;grid-template-columns:5.5em 1fr;gap:4px 10px;margin:0;font-size:
   <div class="grid" id="live"></div>
 </section>
 
+<section class="band wrap" id="localSec">
+  <h2>市役所・商工会などの補助金（ネット掲載分）</h2>
+  <p class="sample" id="localNote">中小機構 J-Net21 に掲載された市町村・都道府県・商工会などの補助金を自動で集めています。金額の小さいものも含め、選んだ都道府県の分を締切順に表示します。</p>
+  <div class="grid" id="local"></div>
+</section>
+
 <style>
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px}footer p{margin:0 0 6px;max-width:70ch}
 </style>
 <footer class="band wrap">
   <p>手入力の補助金情報は2026年12月6日に各公式ページ・公募情報で確認した内容です。予算到達による早期終了や要件変更があるため、提案前に必ず各リンク先の最新の公募要領を確認してください。</p>
-  <p>自動取得分の出典：デジタル庁 jGrants 公開API。</p>
+  <p>自動取得分の出典：デジタル庁 jGrants 公開API、中小企業基盤整備機構 J-Net21 支援情報。</p>
 </footer>
 
 <script type="application/json" id="seed">
@@ -183,7 +189,7 @@ function card(x,isLive){
   ${x.fit?`<div class="fit">${esc(x.fit)}</div>`:""}
   ${x.note?`<div class="note">${esc(x.note)}</div>`:""}
   ${w&&w.changedAt?`<div class="note warn">公式ページの更新を検知：${esc(new Date(w.changedAt).toLocaleString("ja-JP"))}</div>`:""}
-  <a href="${esc(x.url)}" target="_blank" rel="noopener">${isLive?"jGrantsで詳細を見る":"公式・情報ページを開く"} ↗</a></article>`;
+  <a href="${esc(x.url)}" target="_blank" rel="noopener">${isLive?(x.source==="jnet"?"J-Net21で詳細を見る":"jGrantsで詳細を見る"):"公式・情報ページを開く"} ↗</a></article>`;
 }
 function kpis(all){
   const v=visible(all.map(x=>x)).filter(x=>x.st!=="closed");
@@ -217,10 +223,14 @@ function render(){
   kpis(all);
   const v=visible(seed);
   $("list").innerHTML=v.length?v.map(x=>card(x,false)).join(""):`<div class="empty">この条件に合う補助金はありません。「上限1,000万円以上」の絞り込みを外すか、都道府県を「全国」に戻してください。</div>`;
-  const lv=visible(live);
+  const jg=live.filter(x=>x.source!=="jnet"),jn=live.filter(x=>x.source==="jnet");
+  const lv=visible(jg);
+  const lc=jn.map(x=>({...x,st:status(x)})).filter(x=>state.cats.has(x.cat)&&x.st!=="closed"&&(!state.pref||x.area.includes(state.pref)))
+    .sort((a,b)=>(a.cat==="サウナ専用"?-1:0)-(b.cat==="サウナ専用"?-1:0)||((day(a.end)||9e15)-(day(b.end)||9e15)));
+  $("local").innerHTML=lc.slice(0,state.pref?60:30).map(x=>card(x,true)).join("")||(live.length?`<div class="empty">${esc(state.pref||"全国")}で、いま掲載中の該当補助金はありません。</div>`:"");
   $("live").innerHTML=lv.map(x=>card(x,true)).join("");
   const isLocal=x=>x.pref||(x.area&&!/全国/.test(x.area));
-  const both=[...v,...lv].filter(x=>x.st!=="closed"),loc=both.filter(isLocal).length,nat=both.length-loc;
+  const both=[...v,...lv,...lc].filter(x=>x.st!=="closed"),loc=both.filter(isLocal).length,nat=both.length-loc;
   const where=state.pref||"全国";
   $("sum").innerHTML=`${esc(where)}で使える補助金 ${both.length}件（全国対象 ${nat}件・${state.pref?esc(state.pref)+"独自":"地域限定"} ${loc}件）`+
     (state.pref&&!loc?`<small>${esc(state.pref)}独自の補助金は${live.length?"いま条件に合うものがありません。「上限1,000万円以上」を外すと小規模なものも出ます。":"この画面では自動取得できないため未表示です。自動更新版（README参照）なら、jGrantsに載っている県・市町村の補助金も自動で並びます。"}</small>`:"");
@@ -244,8 +254,9 @@ async function refresh(){
     for(const u of["api/live","data/live.json"]){try{const r=await fetch(u,{cache:"no-store"});if(r.ok){j=await r.json();src=u;break}}catch(e){}}
     if(!j||!Array.isArray(j.items)||!j.fetchedAt)throw 0;
     const ids=new Set();live=(j.items||[]).filter(x=>!ids.has(x.id)&&ids.add(x.id)).map(x=>({
-      id:String(x.id),name:String(x.title||x.name||""),org:String(x.institution||"jGrants掲載"),level:"jGrants",cat:CATS.includes(x.cat)?x.cat:"設備・販路",
-      pref:null,area:x.area?String(x.area):"",cap:+x.cap||null,capNote:"",rate:null,rateLabel:"jGrantsで確認",start:x.start||null,end:x.end||null,budget:false,url:String(x.url||"https://www.jgrants-portal.go.jp/"),fit:"",note:x.keyword?`検索語「${x.keyword}」で該当`:""}));
+      id:String(x.id),name:String(x.title||x.name||""),org:String(x.institution||"jGrants掲載"),level:x.source==="jnet"?"市町村・商工会":"jGrants",cat:CATS.includes(x.cat)?x.cat:"設備・販路",
+      pref:null,area:x.area?String(x.area):"",cap:+x.cap||null,capNote:"",rate:null,rateLabel:x.source==="jnet"?"掲載ページで確認":"jGrantsで確認",start:x.start||null,end:x.end||null,budget:false,url:String(x.url||"https://www.jgrants-portal.go.jp/"),
+      source:x.source==="jnet"?"jnet":"jgrants",fit:x.summary?String(x.summary):"",note:x.source==="jnet"?(x.end?"締切日は掲載文から自動で読み取ったものです。":"締切の記載なし。随時募集または予算なくなり次第終了の可能性。"):x.keyword?`検索語「${x.keyword}」で該当`:""}));
     try{const w=await fetch(src==="api/live"?"api/watch":"data/watch.json",{cache:"no-store"});if(w.ok)watch=await w.json()}catch(e){}
     const m=$("mode");m.classList.add("live");m.lastElementChild.textContent=`ライブ更新中（最終取得 ${new Date(j.fetchedAt||Date.now()).toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"})}）`;
     $("asof").textContent=`${today.getFullYear()}年${today.getMonth()+1}月${today.getDate()}日 時点`;

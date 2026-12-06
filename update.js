@@ -2,6 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 process.env.WATCH_FILE = path.join(__dirname, "data", "watch.json");
+process.env.JNET_FILE = path.join(__dirname, "data", "jnet-store.json");
 const { refreshLive, runWatch, getLive } = require("./server.js");
 
 (async () => {
