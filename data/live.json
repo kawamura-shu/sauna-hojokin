@@ -1,5 +1,5 @@
 {
- "fetchedAt": 1796526674452,
+ "fetchedAt": 1796526724733,
  "items": [
   {
    "id": "a0WJ200000CDXjyMAH",
@@ -83,42 +83,6 @@
    "end": "2026-12-18T14:59:00.000Z",
    "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003wLYbUAM",
    "keyword": "宿泊",
-   "cat": "観光・宿泊"
-  },
-  {
-   "id": "a0WJ200000CDXFfMAP",
-   "title": "京都市企業立地促進制度補助金［市内初進出支援制度］",
-   "institution": "",
-   "area": "全国",
-   "cap": 70000000,
-   "start": "2025-03-31T15:00:00.000Z",
-   "end": "2027-03-31T14:59:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDXFfMAP",
-   "keyword": "観光",
-   "cat": "観光・宿泊"
-  },
-  {
-   "id": "a0WJ200000CDXFgMAP",
-   "title": "京都型グローバル・ニッチ・トップ企業育成補助金",
-   "institution": "",
-   "area": "全国",
-   "cap": 100000000,
-   "start": "2025-03-31T15:00:00.000Z",
-   "end": "2027-03-31T14:59:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDXFgMAP",
-   "keyword": "観光",
-   "cat": "観光・宿泊"
-  },
-  {
-   "id": "a0WJ200000CDXFiMAP",
-   "title": "京都市企業立地促進制度補助金［お試し立地支援制度］",
-   "institution": "",
-   "area": "全国",
-   "cap": 500000,
-   "start": "2025-03-31T15:00:00.000Z",
-   "end": "2027-03-31T14:59:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDXFiMAP",
-   "keyword": "観光",
    "cat": "観光・宿泊"
   },
   {
@@ -422,30 +386,6 @@
    "cat": "設備・販路"
   },
   {
-   "id": "a0WJ200000CDYWBMA5",
-   "title": "岡崎市高度先端産業立地奨励金（県連携）",
-   "institution": "",
-   "area": "愛知県",
-   "cap": 1000000000,
-   "start": "2026-03-31T15:00:00.000Z",
-   "end": "2027-03-31T14:59:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYWBMA5",
-   "keyword": "ものづくり",
-   "cat": "設備・販路"
-  },
-  {
-   "id": "a0WJ200000CDXoBMAX",
-   "title": "設備投資支援事業_事業完了後申請（令和８年）",
-   "institution": "",
-   "area": "茨城県 / 栃木県 / 群馬県 / 埼玉県 / 千葉県 / 東京都 / 神奈川県 / 山梨県",
-   "cap": 200000000,
-   "start": "2026-04-01T00:00:00.000Z",
-   "end": "2027-03-31T14:59:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDXoBMAX",
-   "keyword": "設備投資",
-   "cat": "設備・販路"
-  },
-  {
    "id": "a0WJ200000CDY1VMAX",
    "title": "【長野県茅野市】製造業等労務環境改善・競争力強化促進補助金",
    "institution": "",
@@ -470,18 +410,6 @@
    "cat": "設備・販路"
   },
   {
-   "id": "a0WJ200000CDYfeMAH",
-   "title": "【東海市】企業立地交付金（中小企業再投資交付金）",
-   "institution": "",
-   "area": "愛知県",
-   "cap": null,
-   "start": "2026-03-31T15:00:00.000Z",
-   "end": "2027-03-31T07:00:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYfeMAH",
-   "keyword": "設備投資",
-   "cat": "設備・販路"
-  },
-  {
    "id": "a0WJ200000CDZz6MAH",
    "title": "【愛知県大府市】2026年度大府市カーボンニュートラル推進生産設備導入支援補助金（ユーティリティ設備）",
    "institution": "",
@@ -502,18 +430,6 @@
    "start": "2026-03-31T15:00:00.000Z",
    "end": "2027-03-31T14:59:00.000Z",
    "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDb8AMAT",
-   "keyword": "設備投資",
-   "cat": "設備・販路"
-  },
-  {
-   "id": "a0WJ200000CDeTAMA1",
-   "title": "小郡市企業立地優遇制度",
-   "institution": "",
-   "area": "福岡県",
-   "cap": null,
-   "start": "2026-08-27T00:00:00.000Z",
-   "end": "2027-03-31T08:00:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDeTAMA1",
    "keyword": "設備投資",
    "cat": "設備・販路"
   },
@@ -622,18 +538,6 @@
    "start": "2026-03-31T15:00:00.000Z",
    "end": "2027-03-31T14:59:00.000Z",
    "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDY1GMAX",
-   "keyword": "施設整備",
-   "cat": "観光・宿泊"
-  },
-  {
-   "id": "a0WJ200000CDacWMAT",
-   "title": "令和８年度原子力発電施設等の周辺地域における大規模開発地区への企業立地促進事業費補助金",
-   "institution": "",
-   "area": "青森県",
-   "cap": 55000000,
-   "start": "2026-06-09T23:30:00.000Z",
-   "end": "2027-03-31T14:59:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDacWMAT",
    "keyword": "施設整備",
    "cat": "観光・宿泊"
   },
