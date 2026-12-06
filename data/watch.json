@@ -1,49 +1,55 @@
 {
   "https://shinjigyou-monodukuri.smrj.go.jp/": {
     "hash": "9f306ccc672d4e7d7490efe27c1cfd58cd893eef9969e0b189dec210f423924b",
-    "checkedAt": "2026-12-06T21:17:01.521Z",
+    "checkedAt": "2026-12-06T21:38:12.377Z",
     "status": 200,
     "changedAt": null
   },
   "https://shoryokuka.smrj.go.jp/ippan/": {
     "hash": "d783a3ef37e74f6eb4ecc3db77b422d4a7164dedd759845e43ed655326f718f7",
-    "checkedAt": "2026-12-06T21:17:02.724Z",
+    "checkedAt": "2026-12-06T21:38:13.891Z",
     "status": 200,
     "changedAt": null
   },
   "https://www.chusho.meti.go.jp/koukai/hojyokin/kobo.html": {
     "hash": "44bb118272f06a3d5a35eeb4f8adfc255e2371b2a314d66231fcd7b83643d33e",
-    "checkedAt": "2026-12-06T21:17:03.866Z",
+    "checkedAt": "2026-12-06T21:38:15.090Z",
     "status": 403,
     "changedAt": null
   },
   "https://www.mlit.go.jp/kankocho/kobo06_00072.html": {
     "hash": "c564c3f25e032e58fd32b0647e2f0b4f06f0f2418b0de5b60fc0cfb498542cc2",
-    "checkedAt": "2026-12-06T21:17:05.538Z",
+    "checkedAt": "2026-12-06T21:38:20.179Z",
     "status": 200,
     "changedAt": null
   },
   "https://biz.stayway.jp/?p=84737": {
     "hash": "dd069d509b2d98bfa38f0f0f7839486ed07355ab1d81596b389d9d35fd0f6382",
-    "checkedAt": "2026-12-06T21:17:08.740Z",
+    "checkedAt": "2026-12-06T21:38:23.969Z",
     "status": 200,
     "changedAt": null
   },
   "https://www.pref.tottori.lg.jp/304490.htm": {
     "hash": "618c5f50cd913ae14bf736b28396c258604e3e93fcd6ddda29fd4ac1be2a402c",
-    "checkedAt": "2026-12-06T21:17:11.390Z",
+    "checkedAt": "2026-12-06T21:38:25.328Z",
     "status": 200,
     "changedAt": null
   },
   "https://web.pref.hyogo.lg.jp/kf14/koushuuyokujou_hojor8.html": {
     "hash": "124900decf24be289909f89275e86788851ca7ba3aa9d37c99aea9b8c7a5f7f4",
-    "checkedAt": "2026-12-06T21:17:13.015Z",
+    "checkedAt": "2026-12-06T21:38:27.245Z",
     "status": 200,
     "changedAt": null
   },
   "https://www.pref.kyoto.jp/seikatsu/news/yokujo_hojo.html": {
     "hash": "af932615165d135c395dc2795433b75762e8e8d7fa713514f8f7ea9f2f3877f2",
-    "checkedAt": "2026-12-06T21:17:14.772Z",
+    "checkedAt": "2026-12-06T21:38:29.300Z",
+    "status": 200,
+    "changedAt": null
+  },
+  "https://www.pref.tottori.lg.jp/311624.htm": {
+    "hash": "be9e39eecf62048e040da639b7fe7e28b77d1df199bc13ab261ab1d6d9a628d8",
+    "checkedAt": "2026-12-06T21:38:18.194Z",
     "status": 200,
     "changedAt": null
   }
