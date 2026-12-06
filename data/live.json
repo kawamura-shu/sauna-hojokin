@@ -1,5 +1,5 @@
 {
- "fetchedAt": 1796526607412,
+ "fetchedAt": 1796526674452,
  "items": [
   {
    "id": "a0WJ200000CDXjyMAH",
@@ -34,18 +34,6 @@
    "start": "2026-03-31T15:00:00.000Z",
    "end": "2027-03-17T14:59:00.000Z",
    "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDY1kMAH",
-   "keyword": "宿泊",
-   "cat": "観光・宿泊"
-  },
-  {
-   "id": "a0WJ200000CDYCnMAP",
-   "title": "【福岡市】グリーンビル促進事業（都心部のオフィスビルなどへの緑化助成）",
-   "institution": "",
-   "area": "福岡県",
-   "cap": 30000000,
-   "start": "2026-03-31T15:00:00.000Z",
-   "end": "2027-03-31T14:59:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYCnMAP",
    "keyword": "宿泊",
    "cat": "観光・宿泊"
   },
@@ -118,18 +106,6 @@
    "start": "2025-03-31T15:00:00.000Z",
    "end": "2027-03-31T14:59:00.000Z",
    "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDXFgMAP",
-   "keyword": "観光",
-   "cat": "観光・宿泊"
-  },
-  {
-   "id": "a0WJ200000CDXFhMAP",
-   "title": "京都市企業立地促進制度補助金［本社・工場等新増設等支援制度］",
-   "institution": "",
-   "area": "全国",
-   "cap": 100000000,
-   "start": "2025-03-31T15:00:00.000Z",
-   "end": "2027-03-31T14:59:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDXFhMAP",
    "keyword": "観光",
    "cat": "観光・宿泊"
   },
@@ -314,18 +290,6 @@
    "cat": "設備・販路"
   },
   {
-   "id": "a0WfQ000003ao2zUAA",
-   "title": "令和８年度 第３回 事業承継支援助成金",
-   "institution": "",
-   "area": "東京都",
-   "cap": 2000000,
-   "start": "2026-10-13T00:00:00.000Z",
-   "end": "2026-12-15T08:00:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003ao2zUAA",
-   "keyword": "持続化",
-   "cat": "設備・販路"
-  },
-  {
    "id": "a0WfQ000003iibVUAQ",
    "title": "小規模事業者持続化補助金＜一般型 災害支援枠（令和８年熊本地震）＞２次公募【商工会議所地区】",
    "institution": "",
@@ -362,18 +326,6 @@
    "cat": "設備・販路"
   },
   {
-   "id": "a0WJ200000CDVkeMAH",
-   "title": "【経済産業省】ものづくり・商業・サービス生産性向上促進補助金（20次締切）",
-   "institution": "",
-   "area": "全国",
-   "cap": 35000000,
-   "start": "2025-10-27T08:00:00.000Z",
-   "end": "2026-12-28T08:00:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDVkeMAH",
-   "keyword": "ものづくり",
-   "cat": "設備・販路"
-  },
-  {
    "id": "a0WJ200000CDX1KMAX",
    "title": "中小企業人材確保のための奨学金返還支援事業【令和８年度企業登録】",
    "institution": "",
@@ -382,18 +334,6 @@
    "start": "2026-02-05T05:00:00.000Z",
    "end": "2026-12-17T08:00:00.000Z",
    "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDX1KMAX",
-   "keyword": "ものづくり",
-   "cat": "設備・販路"
-  },
-  {
-   "id": "a0WJ200000CDX4vMAH",
-   "title": "【経済産業省】ものづくり・商業・サービス生産性向上促進補助金（21次締切）",
-   "institution": "",
-   "area": "全国",
-   "cap": 40000000,
-   "start": "2026-01-23T08:00:00.000Z",
-   "end": "2027-03-23T08:00:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDX4vMAH",
    "keyword": "ものづくり",
    "cat": "設備・販路"
   },
@@ -470,18 +410,6 @@
    "cat": "設備・販路"
   },
   {
-   "id": "a0WJ200000CDYW8MAP",
-   "title": "岡崎市工場等（倉庫等）建設奨励金",
-   "institution": "",
-   "area": "愛知県",
-   "cap": 1000000000,
-   "start": "2026-03-31T15:00:00.000Z",
-   "end": "2027-03-31T14:59:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYW8MAP",
-   "keyword": "ものづくり",
-   "cat": "設備・販路"
-  },
-  {
    "id": "a0WJ200000CDYW9MAP",
    "title": "岡崎市企業再投資促進奨励金（県連携）",
    "institution": "",
@@ -494,18 +422,6 @@
    "cat": "設備・販路"
   },
   {
-   "id": "a0WJ200000CDYWAMA5",
-   "title": "岡崎市消費者向け製品製造工場等建設奨励金",
-   "institution": "",
-   "area": "愛知県",
-   "cap": 2500000000,
-   "start": "2026-03-31T15:00:00.000Z",
-   "end": "2027-03-31T14:59:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYWAMA5",
-   "keyword": "ものづくり",
-   "cat": "設備・販路"
-  },
-  {
    "id": "a0WJ200000CDYWBMA5",
    "title": "岡崎市高度先端産業立地奨励金（県連携）",
    "institution": "",
@@ -514,30 +430,6 @@
    "start": "2026-03-31T15:00:00.000Z",
    "end": "2027-03-31T14:59:00.000Z",
    "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYWBMA5",
-   "keyword": "ものづくり",
-   "cat": "設備・販路"
-  },
-  {
-   "id": "a0WJ200000CDYimMAH",
-   "title": "【経済産業省】ものづくり・商業・サービス生産性向上促進補助金（22次締切）",
-   "institution": "",
-   "area": "全国",
-   "cap": null,
-   "start": "2026-04-30T08:00:00.000Z",
-   "end": "2027-06-30T08:00:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYimMAH",
-   "keyword": "ものづくり",
-   "cat": "設備・販路"
-  },
-  {
-   "id": "a0WJ200000CDdtMMAT",
-   "title": "【経済産業省】ものづくり・商業・サービス生産性向上促進補助金（23次締切）",
-   "institution": "",
-   "area": "全国",
-   "cap": null,
-   "start": "2026-04-03T08:00:00.000Z",
-   "end": "2028-03-31T08:00:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDdtMMAT",
    "keyword": "ものづくり",
    "cat": "設備・販路"
   },
@@ -598,18 +490,6 @@
    "start": "2026-04-01T00:00:00.000Z",
    "end": "2027-03-31T08:00:00.000Z",
    "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDZz6MAH",
-   "keyword": "設備投資",
-   "cat": "設備・販路"
-  },
-  {
-   "id": "a0WJ200000CDaTCMA1",
-   "title": "令和８年_設備投資_事業化状況報告",
-   "institution": "",
-   "area": "栃木県 / 群馬県 / 埼玉県 / 千葉県 / 東京都 / 神奈川県 / 山梨県",
-   "cap": 200000000,
-   "start": "2026-09-07T00:00:00.000Z",
-   "end": "2026-12-31T14:59:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDaTCMA1",
    "keyword": "設備投資",
    "cat": "設備・販路"
   },
@@ -758,18 +638,6 @@
    "cat": "観光・宿泊"
   },
   {
-   "id": "a0WJ200000CDdMCMA1",
-   "title": "自立・帰還支援雇用創出企業立地補助金（商業施設等復興整備補助事業）（十一次公募）",
-   "institution": "",
-   "area": "福島県",
-   "cap": 500000000,
-   "start": "2026-07-30T03:00:00.000Z",
-   "end": "2027-02-19T08:00:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDdMCMA1",
-   "keyword": "施設整備",
-   "cat": "観光・宿泊"
-  },
-  {
    "id": "a0WJ200000CDdemMAD",
    "title": "令和８年度東京都介護老人保健施設等整備資金利子補給補助金①",
    "institution": "",
@@ -818,42 +686,6 @@
    "cat": "観光・宿泊"
   },
   {
-   "id": "a0WfQ000003kp5pUAA",
-   "title": "令和５年度 救命救急センター運営費補助金（消費税報告）",
-   "institution": "",
-   "area": "東京都",
-   "cap": null,
-   "start": "2026-10-01T03:00:00.000Z",
-   "end": "2040-12-31T03:00:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003kp5pUAA",
-   "keyword": "施設整備",
-   "cat": "観光・宿泊"
-  },
-  {
-   "id": "a0WfQ000003kpQnUAI",
-   "title": "令和６年度 救命救急センター運営費補助金（消費税報告）",
-   "institution": "",
-   "area": "東京都",
-   "cap": null,
-   "start": "2026-10-01T03:00:00.000Z",
-   "end": "2040-12-31T03:00:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003kpQnUAI",
-   "keyword": "施設整備",
-   "cat": "観光・宿泊"
-  },
-  {
-   "id": "a0WfQ000003kpc5UAA",
-   "title": "令和７年度 救命救急センター運営費補助金（消費税報告）",
-   "institution": "",
-   "area": "東京都",
-   "cap": null,
-   "start": "2026-10-01T03:00:00.000Z",
-   "end": "2040-12-31T03:00:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003kpc5UAA",
-   "keyword": "施設整備",
-   "cat": "観光・宿泊"
-  },
-  {
    "id": "a0WfQ000003l6UrUAI",
    "title": "令和８年度　医療分野における業務効率化・職場環境改善支援事業",
    "institution": "",
@@ -874,18 +706,6 @@
    "start": "2026-06-24T15:00:00.000Z",
    "end": "2027-02-26T14:59:00.000Z",
    "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003ps4fUAA",
-   "keyword": "施設整備",
-   "cat": "観光・宿泊"
-  },
-  {
-   "id": "a0WfQ000004OKWLUA4",
-   "title": "東京都生産性向上・職場環境整備等支援事業補助金_消費税仕入控除税額報告",
-   "institution": "",
-   "area": "東京都",
-   "cap": null,
-   "start": "2026-04-01T00:00:00.000Z",
-   "end": "2027-05-31T14:59:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004OKWLUA4",
    "keyword": "施設整備",
    "cat": "観光・宿泊"
   },
