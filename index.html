@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>サウナ補助金ボード</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 営業の場で相手に見せる、落ち着いた実務ボード
+   IDEA: サウナ室の温度計と砂時計。募集中は熱く、終了は水風呂のように冷たい
+   PICTURE: 今日から120日の締切タイムライン（残り時間が一目でわかる）
+   COLOUR and TYPE: 檜の地色、炭の文字、熾火のオレンジ、水風呂の青。Zen Kaku Gothic New
+   LAYOUT: 見出しと集計→条件→タイムライン→補助金カード→jGrantsライブ */
+:root{color-scheme:light dark;--bg:light-dark(#f3ebdf,#1b1714);--card:light-dark(#fffaf2,#262019);--ink:light-dark(#231b15,#f1e8dc);--sub:light-dark(#6b5d50,#b9aa99);--line:light-dark(#dccdb8,#3d342b);--hot:light-dark(#d4471f,#ff7a4d);--red:light-dark(#a3191b,#ff5a5a);--amber:light-dark(#b07400,#f0b545);--cold:light-dark(#2a7fae,#6cc0ea);--wood:light-dark(#b8865b,#a77a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-weight:900;line-height:1.1;text-wrap:balance;margin:0}h2{font-size:clamp(22px,3vw,30px)}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+button,select,input{font:inherit;font-size:16px;color:inherit}:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ink);color:var(--bg)}
+.top h1{font-size:clamp(30px,5vw,50px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px;color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.mode{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:99px;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--bg) 14%,transparent);color:var(--bg)}
+.mode i{width:9px;height:9px;border-radius:50%;background:var(--amber)}.mode.live i{background:#4cd07d;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+.kpi{border-top:4px solid var(--c);padding-top:8px}.kpi b{display:block;font-size:clamp(34px,5vw,48px);line-height:1}.kpi span{font-size:14px}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>サウナ導入で使える補助金ボード</h1>
+  <div class="meta"><span id="asof">2026年12月6日 時点</span><span class="mode" id="mode"><i></i><span>スナップショット表示</span></span></div>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<style>
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px;align-items:end;border-bottom:1px solid var(--line)}
+.ctrl label{display:block;font-size:14px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.ctrl option{color:#231b15;background:#fff}
+.ctrl select,.ctrl input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.cost{display:flex;align-items:center;gap:8px}.cost input{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<section class="band ctrl wrap" aria-label="条件">
+  <div><label for="pref">設置予定の都道府県</label><select id="pref"><option value="">全国（すべて表示）</option><option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option><option>秋田県</option><option>山形県</option><option>福島県</option><option>茨城県</option><option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option><option>東京都</option><option>神奈川県</option><option>新潟県</option><option>富山県</option><option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option><option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option><option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option><option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option><option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option><option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option><option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option></select></div>
+  <div><label for="cost">サウナ導入費用（税抜）</label><div class="cost"><input id="cost" type="number" min="0" step="100" value="3000" inputmode="numeric"><span>万円</span></div></div>
+  <div><label for="emp">相手先の従業員数</label><div class="cost"><input id="emp" type="number" min="0" step="1" value="10" inputmode="numeric"><span>人</span></div></div>
+  <div><label>表示する補助金</label><div class="chips" id="cats"></div></div>
+  <div><label>絞り込み</label><div class="chips"><button class="chip" id="big" aria-pressed="true">上限1,000万円以上</button><button class="chip" id="showClosed" aria-pressed="false">受付終了も表示</button></div></div>
+</section>
+
+<style>
+.tl h2{margin-bottom:4px}.tl p{margin:0 0 12px;color:var(--sub)}
+.fig{min-height:var(--h,300px)}
+</style>
+<section class="band tl wrap">
+  <h2 id="tlTitle">締切までの残り時間</h2>
+  <p>今日から120日先まで。棒の右端が締切、熱い色ほど急ぎです。</p>
+  <div class="fig" id="fig"><svg id="tl" role="img" aria-label="補助金の締切タイムライン"></svg></div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px}
+.card.off{opacity:.62}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.st{font-size:14px;font-weight:700;padding:2px 10px;border-radius:99px;color:#fff;background:var(--c)}
+.tag{font-size:13px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--sub)}
+.card h3{margin:0;font-size:18px;line-height:1.35}
+.org{font-size:14px;color:var(--sub)}
+.est{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-block:1px dashed var(--line);padding:8px 0}
+.est b{font-size:26px;color:var(--hot)}.est small{color:var(--sub);font-size:13px}
+dl{display:grid;grid-template-columns:5.5em 1fr;gap:4px 10px;margin:0;font-size:15px}dt{color:var(--sub)}dd{margin:0}
+.fit{font-size:15px;background:color-mix(in srgb,var(--wood) 14%,transparent);border-radius:8px;padding:8px 10px}
+.note{font-size:14px;color:var(--sub)}.warn{color:var(--red);font-weight:700}
+.card a{color:var(--cold);font-size:14px;margin-top:auto}
+.empty{padding:24px;border:1px dashed var(--line);border-radius:14px;color:var(--sub)}
+.sample{font-size:13px;color:var(--sub)}
+.sumline{margin:10px 0 4px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--hot) 12%,transparent);font-weight:700}.sumline small{display:block;font-weight:500;color:var(--sub);font-size:14px;margin-top:2px}
+</style>
+<section class="band wrap">
+  <h2>補助金一覧と補助見込み額</h2>
+  <p class="sumline" id="sum" aria-live="polite"></p>
+  <p class="sample">見込み額は「導入費用×補助率」と上限額の小さい方を出した概算です。対象経費や審査で変わります。</p>
+  <div class="grid" id="list"></div>
+</section>
+
+<section class="band wrap" id="liveSec">
+  <h2>jGrants 募集中の関連補助金（自動取得）</h2>
+  <p class="sample" id="liveNote">サーバー経由で開くと、デジタル庁 jGrants から「サウナ・浴場・温泉・宿泊・観光」などで検索した募集中の補助金がここに自動で並びます。</p>
+  <div class="grid" id="live"></div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px}footer p{margin:0 0 6px;max-width:70ch}
+</style>
+<footer class="band wrap">
+  <p>手入力の補助金情報は2026年12月6日に各公式ページ・公募情報で確認した内容です。予算到達による早期終了や要件変更があるため、提案前に必ず各リンク先の最新の公募要領を確認してください。</p>
+  <p>自動取得分の出典：デジタル庁 jGrants 公開API。</p>
+</footer>
+
+<script type="application/json" id="seed">
+[{"id": "shinmono2", "name": "新事業進出・ものづくり商業サービス補助金 第2回（新事業進出枠）", "org": "中小企業庁・中小企業基盤整備機構", "level": "国", "cat": "設備・販路", "pref": null, "cap": 90000000, "caps": [[20, 25000000, 30000000], [50, 40000000, 50000000], [100, 55000000, 70000000], [999999, 70000000, 90000000]], "minAmt": 7500000, "capNote": "", "rate": 0.5, "rateLabel": "1/2（最低賃金引上げ特例で2/3）", "start": "2026-11-30", "end": "2026-12-25", "budget": false, "url": "https://shinjigyou-monodukuri.smrj.go.jp/", "fit": "サウナを「既存事業と異なる新事業」として始める会社に最適。建物費（建設・改修）も対象なので、サウナ棟の新築・改装ごと提案できます。", "note": "締切は12月25日15時（厳守）。補助下限750万円＝事業費1,500万円以上が目安。GビズIDプライムが必要で取得に時間がかかります。付加価値額・賃上げの3〜5年計画が要件。"},
+{"id": "shoryoku9", "name": "中小企業省力化投資補助金（一般型）第9回", "org": "中小企業基盤整備機構", "level": "国", "cat": "設備・販路", "pref": null, "cap": 100000000, "caps": [[5, 7500000, 10000000], [20, 15000000, 20000000], [50, 30000000, 40000000], [100, 50000000, 65000000], [999999, 80000000, 100000000]], "capNote": "", "rate": 0.5, "rateLabel": "1/2（小規模・再生事業者は2/3）", "start": "2026-12-01", "end": "2026-12-24", "budget": false, "url": "https://shoryokuka.smrj.go.jp/ippan/", "fit": "無人受付・自動ロウリュ・遠隔温度管理など、人手を減らすサウナ運営設備の提案に。", "note": "締切は12月24日17時。第9回から建物附属設備が対象外と明記されたため、サウナ室の造作は対象外になる可能性大。設備・システム中心で組み立てを。"},
+{"id": "jizoku20", "name": "小規模事業者持続化補助金〈一般型・通常枠〉第20回", "org": "中小企業庁（商工会・商工会議所）", "level": "国", "cat": "設備・販路", "pref": null, "cap": 500000, "capNote": "賃金引上げ特例等で最大200万円上乗せ", "rate": 0.6667, "rateLabel": "2/3", "start": "2026-11-05", "end": "2026-12-15", "budget": false, "url": "https://www.chusho.meti.go.jp/koukai/hojyokin/kobo.html", "fit": "小規模な宿・ジム・飲食店などが、集客の新サービスとしてサウナを入れる提案に。", "note": "事業支援計画書（様式4）の発行受付は12月4日で終了。発行済みの事業者のみ間に合います。"},
+{"id": "haioku", "name": "廃屋撤去・再生による地方温泉地等のまちづくり支援事業", "org": "観光庁", "level": "国", "cat": "観光・宿泊", "pref": null, "cap": 600000000, "capNote": "1次・2次支援の合計。うち周辺事業は延べ床面積に応じ最大3億円", "rate": null, "rateLabel": "公募要領を参照", "start": "2026-07-01", "end": "2027-02-26", "budget": true, "url": "https://www.mlit.go.jp/kankocho/kobo06_00072.html", "fit": "温泉街の廃旅館跡地を再生する計画に、サウナ施設を周辺事業として組み込む大型案件に。", "note": "対象は延べ床面積おおむね2,500㎡以上・使用停止おおむね5年以上の廃屋など。自治体参画の協議会設立が要件。申請順に随時審査し、予算上限で早期終了の可能性。"},
+{"id": "bungoono", "name": "アウトドア・サウナ施設等整備事業補助金", "org": "大分県 豊後大野市", "level": "市町村", "cat": "サウナ専用", "pref": "大分県", "cap": 200000, "capNote": "", "rate": 0.5, "rateLabel": "1/2", "start": "2026-04-10", "end": "2027-03-31", "budget": true, "url": "https://biz.stayway.jp/?p=84737", "fit": "テント型サウナ、薪ストーブ、サウナストーン、サウナ小屋の材料費などが対象。", "note": "交付決定前の購入は対象外。市への事前相談が必須。予算がなくなり次第終了。"},
+{"id": "tottori", "name": "とっとりサウナツーリズム促進事業補助金", "org": "鳥取県 観光戦略課", "level": "都道府県", "cat": "サウナ専用", "pref": "鳥取県", "cap": 1000000, "capNote": "", "rate": 0.5, "rateLabel": "1/2", "start": null, "end": null, "budget": true, "url": "https://www.pref.tottori.lg.jp/304490.htm", "fit": "県の地域資源を生かしたサウナ施設整備や、サウナを核にした観光メニューづくりに。", "note": "県サイトでは年度内随時募集・予算終了次第締切。令和8年度の残り予算は県に電話確認を（0857-26-7237）。"},
+{"id": "hyogo", "name": "公衆浴場設備整備・修繕支援事業", "org": "兵庫県 保健医療部", "level": "都道府県", "cat": "浴場", "pref": "兵庫県", "cap": null, "capNote": "要綱を参照", "rate": null, "rateLabel": "要綱を参照", "start": null, "end": "2026-11-30", "budget": false, "url": "https://web.pref.hyogo.lg.jp/kf14/koushuuyokujou_hojor8.html", "fit": "一般公衆浴場（銭湯）のサウナ設備更新に。", "note": "令和8年度の申請期限は11月30日で終了。"},
+{"id": "kyoto", "name": "京都府公衆浴場設備改善事業補助金", "org": "京都府 生活衛生課", "level": "都道府県", "cat": "浴場", "pref": "京都府", "cap": null, "capNote": "概要PDFを参照", "rate": null, "rateLabel": "概要PDFを参照", "start": "2026-04-20", "end": null, "forced": "closed", "budget": true, "url": "https://www.pref.kyoto.jp/seikatsu/news/yokujo_hojo.html", "fit": "銭湯の設備改善・バリアフリー化に。", "note": "令和8年度はエントリー合計が予算上限に達し受付終了。"}]
+</script>
+<script>
+{
+const PREFS="北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県".split(" ");
+const CATS=["サウナ専用","浴場","観光・宿泊","設備・販路"];
+const ST={open:["受付中","--hot"],soon:["締切間近","--red"],before:["受付前","--amber"],check:["要確認","--wood"],closed:["受付終了","--cold"]};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const seed=JSON.parse($("seed").textContent);
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const day=s=>{if(!s)return null;const[y,m,d]=s.slice(0,10).split("-").map(Number);return new Date(y,m-1,d)};
+const diff=d=>Math.round((d-today)/864e5);
+const fmtD=d=>d?`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`:"—";
+const yen=n=>n>=1e8?(n/1e8).toLocaleString("ja-JP",{maximumFractionDigits:2})+"億円":n>=1e4?(n/1e4).toLocaleString("ja-JP",{maximumFractionDigits:1})+"万円":n.toLocaleString("ja-JP")+"円";
+let state={pref:"",cost:3000,emp:10,cats:new Set(CATS),closed:false,big:true};
+let live=[],watch={};
+try{const s=JSON.parse(localStorage.getItem("saunaBoard2")||"{}");if(s.pref!==undefined)state.pref=s.pref;if(s.cost>=0)state.cost=s.cost;if(s.emp>=0)state.emp=s.emp}catch(e){}
+const save=()=>{try{localStorage.setItem("saunaBoard2",JSON.stringify({pref:state.pref,cost:state.cost,emp:state.emp}))}catch(e){}};
+function capOf(x){
+  if(x.caps){const r=x.caps.find(r=>state.emp<=r[0]);return{cap:r[1],sp:r[2]}}
+  return{cap:x.cap,sp:null};
+}
+
+function status(x){
+  if(x.forced)return x.forced;
+  const s=day(x.start),e=day(x.end);
+  if(e&&diff(e)<0)return"closed";
+  if(s&&diff(s)>0)return"before";
+  if(!s&&!e)return"check";
+  if(e&&diff(e)<=14)return"soon";
+  return"open";
+}
+function estimate(x){
+  const c=state.cost*1e4,{cap}=capOf(x);
+  if(cap&&x.rate){
+    if(x.minAmt&&c*x.rate<x.minAmt)return{v:null,lbl:`下限${yen(x.minAmt)}に届きません（事業費${yen(x.minAmt/x.rate)}以上が必要）`};
+    return{v:Math.min(c*x.rate,cap),lbl:c*x.rate>cap?"上限額に到達":`導入費×${x.rateLabel.replace(/（.*$/,"")}`};
+  }
+  if(cap)return{v:null,lbl:`上限 ${yen(cap)}`};
+  return{v:null,lbl:"公募要領で確認"};
+}
+function visible(items){
+  return items.map(x=>({...x,st:status(x)})).filter(x=>{
+    if(!state.cats.has(x.cat))return false;
+    if(state.big&&!(capOf(x).cap>=1e7))return false;
+    if(x.pref&&state.pref&&x.pref!==state.pref)return false;
+    if(x.area&&state.pref&&!/全国/.test(x.area)&&!x.area.includes(state.pref))return false;
+    if(!state.closed&&x.st==="closed")return false;return true;
+  }).filter(x=>state.closed||x.st!=="closed").sort((a,b)=>{
+    const o={soon:0,open:1,before:2,check:3,closed:4};
+    return o[a.st]-o[b.st]||((day(a.end)||9e15)-(day(b.end)||9e15));
+  });
+}
+function card(x,isLive){
+  const [lbl,c]=ST[x.st];const e=day(x.end);const d=e?diff(e):null;
+  const est=estimate(x);const w=watch[x.url];
+  return `<article class="card ${x.st==="closed"?"off":""}">
+  <div class="row"><span class="st" style="--c:var(${c})">${lbl}</span>${d!==null&&d>=0?`<span class="tag num">残り${d}日</span>`:""}<span class="tag">${esc(x.level)}</span><span class="tag">${esc(x.cat)}</span>${x.budget?`<span class="tag">予算到達で早期終了あり</span>`:""}</div>
+  <h3>${esc(x.name)}</h3><div class="org">${esc(x.org)}</div>
+  <div class="est"><span><small>補助見込み</small><br>${est.v!==null?`<b class="num">${esc(yen(est.v))}</b>`:`<strong>${esc(est.lbl)}</strong>`}</span><small>${est.v!==null?esc(est.lbl):""}</small></div>
+  <dl><dt>上限額</dt><dd><span class="num">${capOf(x).cap?esc(yen(capOf(x).cap)):"—"}</span>${x.caps?`<br><span class="note">従業員${esc(state.emp)}人の場合。賃上げ特例で${esc(yen(capOf(x).sp))}</span>`:""}${x.capNote?`<br><span class="note">${esc(x.capNote)}</span>`:""}</dd><dt>補助率</dt><dd>${esc(x.rateLabel||"—")}</dd><dt>受付期間</dt><dd class="num">${esc(fmtD(day(x.start)))} 〜 ${esc(fmtD(e))}</dd>${x.area?`<dt>対象地域</dt><dd>${esc(x.area)}</dd>`:""}</dl>
+  ${x.fit?`<div class="fit">${esc(x.fit)}</div>`:""}
+  ${x.note?`<div class="note">${esc(x.note)}</div>`:""}
+  ${w&&w.changedAt?`<div class="note warn">公式ページの更新を検知：${esc(new Date(w.changedAt).toLocaleString("ja-JP"))}</div>`:""}
+  <a href="${esc(x.url)}" target="_blank" rel="noopener">${isLive?"jGrantsで詳細を見る":"公式・情報ページを開く"} ↗</a></article>`;
+}
+function kpis(all){
+  const v=visible(all.map(x=>x)).filter(x=>x.st!=="closed");
+  const n=k=>v.filter(x=>x.st===k).length;
+  const best=v.map(x=>estimate(x).v||0).reduce((a,b)=>Math.max(a,b),0);
+  $("kpis").innerHTML=[["受付中",n("open")+n("soon"),"--hot"],["うち2週間以内に締切",n("soon"),"--red"],["要確認・受付前",n("check")+n("before"),"--amber"],["最大の補助見込み",best?yen(best):"—","--cold"]]
+   .map(([l,b,c])=>`<div class="kpi" style="--c:var(${c})"><b class="num">${esc(b)}</b><span>${esc(l)}</span></div>`).join("");
+}
+const tl=$("tl");let rows=[];
+function drawTL(){
+  const W=tl.clientWidth,H=tl.clientHeight;if(!W)return;
+  const narrow=W<520,L=narrow?8:16,R=W-12,top=30,rh=44,span=120;
+  const x=d=>L+(R-L)*Math.max(0,Math.min(span,d))/span;
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  let g="";
+  for(let m=0;m<=span;m+=narrow?60:30){const dt=new Date(today);dt.setDate(dt.getDate()+m);
+    g+=`<line x1="${x(m)}" x2="${x(m)}" y1="${top-6}" y2="${H}" stroke="var(--line)"/><text x="${x(m)+4}" y="${top-12}" font-size="12" fill="var(--sub)">${m===0?"今日":`${dt.getMonth()+1}/${dt.getDate()}`}</text>`}
+  rows.forEach((r,i)=>{
+    const y=top+i*rh+6,s=day(r.start),e=day(r.end);const ds=s?Math.max(0,diff(s)):0,de=e?diff(e):span+1;
+    const col=r.st==="soon"?"var(--red)":r.st==="before"?"var(--amber)":r.st==="check"?"var(--wood)":"var(--hot)";
+    g+=`<rect x="${x(ds)}" y="${y+16}" width="${Math.max(4,x(de)-x(ds))}" height="12" rx="6" fill="${col}"/>`;
+    const nm=r.name.replace(/〈.*?〉|（.*?）/g,"");
+    const lbl=narrow?`${nm.length>13?nm.slice(0,12)+"…":nm} ${e?`残り${de}日`:"期限未確認"}`:`${nm.slice(0,30)}　${e?`締切 ${e.getMonth()+1}/${e.getDate()}（残り${de}日）`:"期限未確認"}${e&&de>span?" →":""}`;
+    g+=`<text x="${L}" y="${y+10}" font-size="13" font-weight="700" fill="var(--ink)">${esc(lbl)}</text>`;
+  });
+  tl.innerHTML=g;
+}
+new ResizeObserver(drawTL).observe(tl);
+function render(){
+  const all=[...seed,...live];
+  kpis(all);
+  const v=visible(seed);
+  $("list").innerHTML=v.length?v.map(x=>card(x,false)).join(""):`<div class="empty">この条件に合う補助金はありません。「上限1,000万円以上」の絞り込みを外すか、都道府県を「全国」に戻してください。</div>`;
+  const lv=visible(live);
+  $("live").innerHTML=lv.map(x=>card(x,true)).join("");
+  const isLocal=x=>x.pref||(x.area&&!/全国/.test(x.area));
+  const both=[...v,...lv].filter(x=>x.st!=="closed"),loc=both.filter(isLocal).length,nat=both.length-loc;
+  const where=state.pref||"全国";
+  $("sum").innerHTML=`${esc(where)}で使える補助金 ${both.length}件（全国対象 ${nat}件・${state.pref?esc(state.pref)+"独自":"地域限定"} ${loc}件）`+
+    (state.pref&&!loc?`<small>${esc(state.pref)}独自の補助金は${live.length?"いま条件に合うものがありません。「上限1,000万円以上」を外すと小規模なものも出ます。":"この画面では自動取得できないため未表示です。自動更新版（README参照）なら、jGrantsに載っている県・市町村の補助金も自動で並びます。"}</small>`:"");
+  rows=[...v,...lv].filter(x=>x.st!=="closed").slice(0,12);
+  $("fig").style.setProperty("--h",(rows.length*44+44)+"px");drawTL();
+}
+$("pref").value=state.pref;$("cost").value=state.cost;$("emp").value=state.emp;
+$("emp").addEventListener("input",e=>{state.emp=Math.max(0,+e.target.value||0);save();render()});
+$("big").addEventListener("click",e=>{state.big=!state.big;e.target.setAttribute("aria-pressed",state.big);render()});
+$("cats").innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="true" data-c="${c}">${c}</button>`).join("");
+$("pref").addEventListener("change",e=>{state.pref=e.target.value;save();render()});
+$("cost").addEventListener("input",e=>{state.cost=Math.max(0,+e.target.value||0);save();render()});
+$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=b.dataset.c;
+  state.cats.has(c)?state.cats.delete(c):state.cats.add(c);b.setAttribute("aria-pressed",state.cats.has(c));render()});
+$("showClosed").addEventListener("click",e=>{state.closed=!state.closed;e.target.setAttribute("aria-pressed",state.closed);render()});
+render();
+
+async function refresh(){
+  try{
+    let j=null,src="api";
+    for(const u of["api/live","data/live.json"]){try{const r=await fetch(u,{cache:"no-store"});if(r.ok){j=await r.json();src=u;break}}catch(e){}}
+    if(!j||!Array.isArray(j.items)||!j.fetchedAt)throw 0;
+    const ids=new Set();live=(j.items||[]).filter(x=>!ids.has(x.id)&&ids.add(x.id)).map(x=>({
+      id:String(x.id),name:String(x.title||x.name||""),org:String(x.institution||"jGrants掲載"),level:"jGrants",cat:CATS.includes(x.cat)?x.cat:"設備・販路",
+      pref:null,area:x.area?String(x.area):"",cap:+x.cap||null,capNote:"",rate:null,rateLabel:"jGrantsで確認",start:x.start||null,end:x.end||null,budget:false,url:String(x.url||"https://www.jgrants-portal.go.jp/"),fit:"",note:x.keyword?`検索語「${x.keyword}」で該当`:""}));
+    try{const w=await fetch(src==="api/live"?"api/watch":"data/watch.json",{cache:"no-store"});if(w.ok)watch=await w.json()}catch(e){}
+    const m=$("mode");m.classList.add("live");m.lastElementChild.textContent=`ライブ更新中（最終取得 ${new Date(j.fetchedAt||Date.now()).toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"})}）`;
+    $("asof").textContent=`${today.getFullYear()}年${today.getMonth()+1}月${today.getDate()}日 時点`;
+    $("liveNote").textContent=live.length?`jGrantsで募集中の関連補助金 ${live.length}件（地域条件は各カードの対象地域を確認）`:"現在、関連キーワードで募集中の補助金はjGrantsにありません。";
+    render();
+  }catch(e){if(!live.length)$("liveNote").textContent="いまはサーバーなしで開いているため、手入力の一覧のみ表示しています。自動更新版（README参照）で開くと、jGrants の募集中補助金がここに自動で並びます。"}
+}
+refresh();setInterval(refresh,10*60*1000);
+}
+</script>
+</body>
+</html>
