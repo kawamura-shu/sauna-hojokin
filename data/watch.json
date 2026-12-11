@@ -1,57 +1,56 @@
 {
   "https://shinjigyou-monodukuri.smrj.go.jp/": {
     "hash": "9f306ccc672d4e7d7490efe27c1cfd58cd893eef9969e0b189dec210f423924b",
-    "checkedAt": "2026-12-10T22:50:10.745Z",
+    "checkedAt": "2026-12-11T12:05:46.960Z",
     "status": 200,
     "changedAt": null
   },
   "https://shoryokuka.smrj.go.jp/ippan/": {
     "hash": "ca6cf66f32a623554702bad71749ea4f6b65f88cdeadf1163dd0a7417ddc0336",
-    "checkedAt": "2026-12-10T22:50:12.071Z",
+    "checkedAt": "2026-12-11T12:05:48.689Z",
     "status": 200,
     "changedAt": "2026-12-08T15:32:22.971Z"
   },
   "https://www.chusho.meti.go.jp/koukai/hojyokin/kobo.html": {
     "hash": "44bb118272f06a3d5a35eeb4f8adfc255e2371b2a314d66231fcd7b83643d33e",
-    "checkedAt": "2026-12-10T22:50:13.195Z",
+    "checkedAt": "2026-12-11T12:05:49.841Z",
     "status": 403,
     "changedAt": null
   },
   "https://www.mlit.go.jp/kankocho/kobo06_00072.html": {
     "hash": "c564c3f25e032e58fd32b0647e2f0b4f06f0f2418b0de5b60fc0cfb498542cc2",
-    "checkedAt": "2026-12-10T22:50:35.708Z",
+    "checkedAt": "2026-12-11T12:05:53.705Z",
     "status": 200,
     "changedAt": null
   },
   "https://biz.stayway.jp/?p=84737": {
-    "hash": "f3dc901feb9ca259ae961f100e9ae88306551d6574e78a2c8e2906bff0e44427",
-    "checkedAt": "2026-12-10T22:50:39.470Z",
+    "hash": "a2e84fe38b4a2cb42c27b0151d11a9ff9bca19588fb5f0bd83fa7f8afeed6e49",
+    "checkedAt": "2026-12-11T12:05:57.116Z",
     "status": 200,
-    "changedAt": "2026-12-08T15:32:34.121Z"
+    "changedAt": "2026-12-11T12:05:57.116Z"
   },
   "https://www.pref.tottori.lg.jp/304490.htm": {
-    "hash": "16a954a017c43885b635337985cc9855aac79799379a7a01ee58dff20220896e",
-    "checkedAt": "2026-12-10T22:50:58.273Z",
+    "hash": "d459f5cac2bbfe9abf35dea133d1c3c7226de9d7947f247bea26535274bbbd04",
+    "checkedAt": "2026-12-11T12:05:58.445Z",
     "status": 200,
-    "changedAt": "2026-12-10T22:50:58.273Z"
+    "changedAt": "2026-12-11T12:05:58.445Z"
   },
   "https://web.pref.hyogo.lg.jp/kf14/koushuuyokujou_hojor8.html": {
     "hash": "a9ee70fed89922aa1d5be85fbd33be4a627fae19b7d26b74dcebf83f1acbb3b6",
-    "checkedAt": "2026-12-10T22:51:00.583Z",
+    "checkedAt": "2026-12-11T12:06:00.193Z",
     "status": 200,
     "changedAt": "2026-12-10T05:47:41.559Z"
   },
   "https://www.pref.kyoto.jp/seikatsu/news/yokujo_hojo.html": {
     "hash": "af932615165d135c395dc2795433b75762e8e8d7fa713514f8f7ea9f2f3877f2",
-    "checkedAt": "2026-12-10T22:51:02.740Z",
+    "checkedAt": "2026-12-11T12:06:01.738Z",
     "status": 200,
     "changedAt": null
   },
   "https://www.pref.tottori.lg.jp/311624.htm": {
-    "hash": "00b631239d8e915ab6eeee3297f58b3137fc678e160246396184596306f0d61c",
-    "checkedAt": "2026-12-10T22:50:34.198Z",
+    "hash": "66569bb980f3d5c37c28bc592be2cba23b59f8668d5055e5fcf7bcdffc196e49",
+    "checkedAt": "2026-12-11T12:05:52.357Z",
     "status": 200,
-    "changedAt": "2026-12-09T14:55:42.779Z",
-    "error": "The operation was aborted due to timeout"
+    "changedAt": "2026-12-11T12:05:52.357Z"
   }
 }
