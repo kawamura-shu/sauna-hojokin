@@ -1,5 +1,5 @@
 {
- "fetchedAt": 1797343294019,
+ "fetchedAt": 1797404346500,
  "items": [
   {
    "id": "a0WJ200000CDXjyMAH",
@@ -3044,21 +3044,6 @@
    "firstSeen": "2026-12-06T21:28:25.622Z"
   },
   {
-   "id": "jnet-195524",
-   "title": "令和8年度菊川市創業支援事業費補助金【二次公募】",
-   "institution": "菊川市",
-   "area": "静岡県",
-   "cap": null,
-   "start": "2026-12-01",
-   "end": "2026-12-15",
-   "url": "https://j-net21.smrj.go.jp/snavi/articles/195524",
-   "keyword": "J-Net21",
-   "source": "jnet",
-   "cat": "設備・販路",
-   "summary": "",
-   "firstSeen": "2026-12-06T21:28:25.622Z"
-  },
-  {
    "id": "jnet-189858",
    "title": "浜松市ものづくり販路開拓事業費補助金",
    "institution": "浜松市",
@@ -5339,36 +5324,6 @@
    "firstSeen": "2026-12-06T21:28:25.622Z"
   },
   {
-   "id": "jnet-194375",
-   "title": "商工会地区　小規模事業者持続化補助金　一般型 災害支援枠（令和8年熊本地震）",
-   "institution": "独立行政法人中小企業基盤整備機構（商工会経由）",
-   "area": "熊本県",
-   "cap": null,
-   "start": "2026-11-02",
-   "end": "2026-12-15",
-   "url": "https://j-net21.smrj.go.jp/snavi/articles/194375",
-   "keyword": "J-Net21",
-   "source": "jnet",
-   "cat": "設備・販路",
-   "summary": "",
-   "firstSeen": "2026-12-06T21:28:25.622Z"
-  },
-  {
-   "id": "jnet-194374",
-   "title": "商工会議所地区　小規模事業者持続化補助金＜一般型 災害支援枠（令和8年熊本地震）＞",
-   "institution": "独立行政法人中小企業基盤整備機構（商工会議所経由）",
-   "area": "熊本県",
-   "cap": null,
-   "start": "2026-11-02",
-   "end": "2026-12-15",
-   "url": "https://j-net21.smrj.go.jp/snavi/articles/194374",
-   "keyword": "J-Net21",
-   "source": "jnet",
-   "cat": "設備・販路",
-   "summary": "",
-   "firstSeen": "2026-12-06T21:28:25.622Z"
-  },
-  {
    "id": "jnet-193882",
    "title": "農作業用機械・施設の被害への補助事業【令和8年熊本地震】",
    "institution": "益城町",
@@ -5545,21 +5500,6 @@
    "keyword": "J-Net21",
    "source": "jnet",
    "cat": "観光・宿泊",
-   "summary": "",
-   "firstSeen": "2026-12-06T21:28:25.622Z"
-  },
-  {
-   "id": "jnet-181085",
-   "title": "大分市創業者応援事業補助金の募集についてお知らせします（令和8年度）",
-   "institution": "大分市",
-   "area": "大分県",
-   "cap": null,
-   "start": "2026-04-14",
-   "end": "2026-12-15",
-   "url": "https://j-net21.smrj.go.jp/snavi/articles/181085",
-   "keyword": "J-Net21",
-   "source": "jnet",
-   "cat": "設備・販路",
    "summary": "",
    "firstSeen": "2026-12-06T21:28:25.622Z"
   },
@@ -7456,38 +7396,6 @@
    "firstSeen": "2026-12-06T23:31:34.452Z"
   },
   {
-   "id": "jnet-180103",
-   "title": "令和8年度東松島市脱炭素先行地域づくり事業補助金",
-   "institution": "東松島市",
-   "area": "宮城県",
-   "cap": null,
-   "start": "2026-04-01",
-   "end": "2026-12-15",
-   "url": "https://j-net21.smrj.go.jp/snavi/articles/180103",
-   "keyword": "J-Net21",
-   "source": "jnet",
-   "cat": "設備・販路",
-   "tags": "環境・省エネ・SDGs,経営改善・経営強化,設備投資",
-   "summary": "東松島市では、地球温暖化の原因である二酸化炭素の排出量を削減し、再生可能エネルギーの地産地消モデルの構築に向け、再生可能エネルギーの導入や省エネルギー設備導入等の取組を支援するために、環境省「地域脱炭素移行・再エネ推進交付金（脱炭素先行地域づくり事業）」を活用し、脱炭素先行地域にお住いの市民及び事業者に対し、東松島市脱",
-   "firstSeen": "2026-12-06T23:31:34.452Z"
-  },
-  {
-   "id": "jnet-180102",
-   "title": "令和8年度東松島市脱炭素重点対策加速化事業補助金",
-   "institution": "東松島市",
-   "area": "宮城県",
-   "cap": null,
-   "start": "2026-04-01",
-   "end": "2026-12-15",
-   "url": "https://j-net21.smrj.go.jp/snavi/articles/180102",
-   "keyword": "J-Net21",
-   "source": "jnet",
-   "cat": "設備・販路",
-   "tags": "環境・省エネ・SDGs,経営改善・経営強化,設備投資",
-   "summary": "地球温暖化の原因である二酸化炭素の排出量を削減し、ゼロカーボンを達成するため、再生可能エネルギー・省エネルギー設備を設置する方を対象に、予算の範囲内で補助金を交付し支援します。 受付期間：令和8年4月1日（水曜）から令和8年12月15日（火曜）まで（先着順） 申請方法ほか詳細情報は、「",
-   "firstSeen": "2026-12-06T23:31:34.452Z"
-  },
-  {
    "id": "jnet-179499",
    "title": "登米市ビジネスチャンス支援事業【事業承継支援】について",
    "institution": "登米市",
@@ -7805,22 +7713,6 @@
    "cat": "設備・販路",
    "tags": "人材育成・雇用,経営改善・経営強化",
    "summary": "トラック運送事業者の経営安定化を支援します 申請期限：令和8年12月28日（月） 申込方法ほか詳細情報は、「",
-   "firstSeen": "2026-12-06T23:31:34.452Z"
-  },
-  {
-   "id": "jnet-196074",
-   "title": "さくらんぼ結実確保緊急支援事業の要望調査について",
-   "institution": "上山市",
-   "area": "山形県",
-   "cap": null,
-   "start": null,
-   "end": "2026-12-15",
-   "url": "https://j-net21.smrj.go.jp/snavi/articles/196074",
-   "keyword": "J-Net21",
-   "source": "jnet",
-   "cat": "設備・販路",
-   "tags": "経営改善・経営強化",
-   "summary": "近年、さくらんぼの受粉に広く利用されている訪花昆虫（マメコバチ）の減少が著しいことや、花粉の供給源となる受粉樹が不足していることから、結実が不安定になっています。 そこで、緊急的な結実確保に向けて、マメコバチの不足を補うミツバチの導入支援と、受粉樹の不足を補う輸入花粉の購入支援について、要望調査を行います。 提出期限：",
    "firstSeen": "2026-12-06T23:31:34.452Z"
   },
   {
@@ -8428,38 +8320,6 @@
    "source": "jnet",
    "cat": "設備・販路",
    "tags": "生産性向上・IT化,経営改善・経営強化,設備投資",
-   "summary": "",
-   "firstSeen": "2026-12-06T23:31:34.452Z"
-  },
-  {
-   "id": "jnet-183310",
-   "title": "令和8年度福島水素配送支援事業費の募集について",
-   "institution": "福島県",
-   "area": "福島県",
-   "cap": null,
-   "start": "2026-05-13",
-   "end": "2026-12-15",
-   "url": "https://j-net21.smrj.go.jp/snavi/articles/183310",
-   "keyword": "J-Net21",
-   "source": "jnet",
-   "cat": "設備・販路",
-   "tags": "環境・省エネ・SDGs,経営改善・経営強化",
-   "summary": "",
-   "firstSeen": "2026-12-06T23:31:34.452Z"
-  },
-  {
-   "id": "jnet-183311",
-   "title": "令和8年度福島水素活用関連機器導入支援事業費の募集について",
-   "institution": "福島県",
-   "area": "福島県",
-   "cap": null,
-   "start": "2026-05-13",
-   "end": "2026-12-15",
-   "url": "https://j-net21.smrj.go.jp/snavi/articles/183311",
-   "keyword": "J-Net21",
-   "source": "jnet",
-   "cat": "設備・販路",
-   "tags": "環境・省エネ・SDGs,経営改善・経営強化,設備投資",
    "summary": "",
    "firstSeen": "2026-12-06T23:31:34.452Z"
   },
@@ -9872,22 +9732,6 @@
    "firstSeen": "2026-12-06T23:31:34.452Z"
   },
   {
-   "id": "jnet-193901",
-   "title": "令和8年度 事業承継支援助成金",
-   "institution": "公益財団法人東京都中小企業振興公社",
-   "area": "東京都",
-   "cap": null,
-   "start": "2026-10-13",
-   "end": "2026-12-15",
-   "url": "https://j-net21.smrj.go.jp/snavi/articles/193901",
-   "keyword": "J-Net21",
-   "source": "jnet",
-   "cat": "設備・販路",
-   "tags": "人材育成・雇用,事業承継,経営改善・経営強化",
-   "summary": "",
-   "firstSeen": "2026-12-06T23:31:34.452Z"
-  },
-  {
    "id": "jnet-193600",
    "title": "令和8年度女性の活躍推進に向けた職場環境改善プロジェクト",
    "institution": "公益財団法人東京しごと財団",
@@ -10316,22 +10160,6 @@
    "source": "jnet",
    "cat": "設備・販路",
    "tags": "環境・省エネ・SDGs,経営改善・経営強化",
-   "summary": "",
-   "firstSeen": "2026-12-06T23:31:34.452Z"
-  },
-  {
-   "id": "jnet-186438",
-   "title": "令和8年度にケアプランデータ連携システム活用促進事業を実施します",
-   "institution": "八王子市",
-   "area": "東京都",
-   "cap": null,
-   "start": "2026-07-01",
-   "end": "2026-12-15",
-   "url": "https://j-net21.smrj.go.jp/snavi/articles/186438",
-   "keyword": "J-Net21",
-   "source": "jnet",
-   "cat": "設備・販路",
-   "tags": "生産性向上・IT化,経営改善・経営強化,設備投資",
    "summary": "",
    "firstSeen": "2026-12-06T23:31:34.452Z"
   },
@@ -18160,22 +17988,6 @@
    "firstSeen": "2026-12-06T23:31:34.452Z"
   },
   {
-   "id": "jnet-188665",
-   "title": "伊万里市地域商業活性化支援事業費補助金について",
-   "institution": "伊万里市",
-   "area": "佐賀県",
-   "cap": null,
-   "start": "2026-07-30",
-   "end": "2026-12-15",
-   "url": "https://j-net21.smrj.go.jp/snavi/articles/188665",
-   "keyword": "J-Net21",
-   "source": "jnet",
-   "cat": "設備・販路",
-   "tags": "起業・創業,地域活性化,経営改善・経営強化,設備投資",
-   "summary": "",
-   "firstSeen": "2026-12-06T23:31:34.452Z"
-  },
-  {
    "id": "jnet-187964",
    "title": "令和8年度サガ・クリエイティブコネクト補助金　2次募集開始のお知らせ",
    "institution": "公益財団法人佐賀県産業振興機構 佐賀県産業イノベーションセンター",
@@ -18972,22 +18784,6 @@
    "source": "jnet",
    "cat": "設備・販路",
    "tags": "経営改善・経営強化,設備投資",
-   "summary": "",
-   "firstSeen": "2026-12-06T23:31:34.452Z"
-  },
-  {
-   "id": "jnet-196673",
-   "title": "【令和8年7月分から9月分まで】特別高圧電気料金激変緩和事業補助金に係る補助事業を実施します",
-   "institution": "宮崎県",
-   "area": "宮崎県",
-   "cap": null,
-   "start": "2026-11-20",
-   "end": "2026-12-15",
-   "url": "https://j-net21.smrj.go.jp/snavi/articles/196673",
-   "keyword": "J-Net21",
-   "source": "jnet",
-   "cat": "設備・販路",
-   "tags": "経営改善・経営強化",
    "summary": "",
    "firstSeen": "2026-12-06T23:31:34.452Z"
   },
