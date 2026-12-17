@@ -1,6 +1,90 @@
 {
- "fetchedAt": 1797532229143,
+ "fetchedAt": 1797547788146,
  "items": [
+  {
+   "id": "a0WJ200000CDXjyMAH",
+   "title": "【福井県】電気自動車用充電インフラ整備促進事業補助金",
+   "institution": "",
+   "area": "福井県",
+   "cap": 1500000,
+   "start": "2026-04-16T15:00:00.000Z",
+   "end": "2026-12-25T14:59:00.000Z",
+   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDXjyMAH",
+   "keyword": "宿泊",
+   "cat": "観光・宿泊"
+  },
+  {
+   "id": "a0WJ200000CDXk8MAH",
+   "title": "【飯塚市】令和8年度海外展開支援事業費補助金",
+   "institution": "",
+   "area": "福岡県",
+   "cap": 100000,
+   "start": "2026-04-01T00:55:00.000Z",
+   "end": "2027-03-31T00:55:00.000Z",
+   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDXk8MAH",
+   "keyword": "宿泊",
+   "cat": "観光・宿泊"
+  },
+  {
+   "id": "a0WJ200000CDY1kMAH",
+   "title": "【長野県茅野市】受注及び販路開拓支援事業補助金",
+   "institution": "",
+   "area": "長野県",
+   "cap": null,
+   "start": "2026-03-31T15:00:00.000Z",
+   "end": "2027-03-17T14:59:00.000Z",
+   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDY1kMAH",
+   "keyword": "宿泊",
+   "cat": "観光・宿泊"
+  },
+  {
+   "id": "a0WJ200000CDYefMAH",
+   "title": "観光関連事業者デジタルシフト応援事業（宿泊税システム導入改修費補助）補助金",
+   "institution": "",
+   "area": "東京都",
+   "cap": 2000000,
+   "start": "2026-05-18T05:00:00.000Z",
+   "end": "2027-03-31T08:00:00.000Z",
+   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYefMAH",
+   "keyword": "宿泊",
+   "cat": "観光・宿泊"
+  },
+  {
+   "id": "a0WJ200000CDdNtMAL",
+   "title": "令和８年度障害者施設等物価高騰緊急対策事業",
+   "institution": "",
+   "area": "東京都",
+   "cap": null,
+   "start": "2026-08-06T00:00:00.000Z",
+   "end": "2027-01-31T14:59:00.000Z",
+   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDdNtMAL",
+   "keyword": "宿泊",
+   "cat": "観光・宿泊"
+  },
+  {
+   "id": "a0WJ200000CDeRiMAL",
+   "title": "令和8年度_受動喫煙防止対策助成金",
+   "institution": "",
+   "area": "全国",
+   "cap": 1000000,
+   "start": "2026-09-30T15:00:00.000Z",
+   "end": "2027-01-31T14:59:00.000Z",
+   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDeRiMAL",
+   "keyword": "宿泊",
+   "cat": "観光・宿泊"
+  },
+  {
+   "id": "a0WfQ000003wLYbUAM",
+   "title": "令和８年度　宿泊事業者向け省力化推進事業補助金",
+   "institution": "",
+   "area": "東京都",
+   "cap": 8000000,
+   "start": "2026-11-19T15:00:00.000Z",
+   "end": "2026-12-18T14:59:00.000Z",
+   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003wLYbUAM",
+   "keyword": "宿泊",
+   "cat": "観光・宿泊"
+  },
   {
    "id": "a0WJ200000CDY1fMAH",
    "title": "【長野県茅野市】新商品開発事業補助金",
@@ -58,18 +142,6 @@
    "start": "2026-03-31T23:30:00.000Z",
    "end": "2026-12-28T15:00:00.000Z",
    "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYZ7MAP",
-   "keyword": "観光",
-   "cat": "観光・宿泊"
-  },
-  {
-   "id": "a0WJ200000CDYefMAH",
-   "title": "観光関連事業者デジタルシフト応援事業（宿泊税システム導入改修費補助）補助金",
-   "institution": "",
-   "area": "東京都",
-   "cap": 2000000,
-   "start": "2026-05-18T05:00:00.000Z",
-   "end": "2027-03-31T08:00:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYefMAH",
    "keyword": "観光",
    "cat": "観光・宿泊"
   },
@@ -170,18 +242,6 @@
    "cat": "観光・宿泊"
   },
   {
-   "id": "a0WfQ000003wLYbUAM",
-   "title": "令和８年度　宿泊事業者向け省力化推進事業補助金",
-   "institution": "",
-   "area": "東京都",
-   "cap": 8000000,
-   "start": "2026-11-19T15:00:00.000Z",
-   "end": "2026-12-18T14:59:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003wLYbUAM",
-   "keyword": "観光",
-   "cat": "観光・宿泊"
-  },
-  {
    "id": "a0WfQ000004WLztUAG",
    "title": "令和8年度第２回ふくいの逸品創造ファンド事業",
    "institution": "",
@@ -206,6 +266,90 @@
    "cat": "設備・販路"
   },
   {
+   "id": "a0WJ200000CDYW2MAP",
+   "title": "岡崎ものづくり支援補助金（共同研究事業）",
+   "institution": "",
+   "area": "愛知県",
+   "cap": 500000,
+   "start": "2026-03-31T15:00:00.000Z",
+   "end": "2027-01-31T14:59:00.000Z",
+   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYW2MAP",
+   "keyword": "ものづくり",
+   "cat": "設備・販路"
+  },
+  {
+   "id": "a0WJ200000CDYW3MAP",
+   "title": "岡崎ものづくり支援補助金（依頼試験事業）",
+   "institution": "",
+   "area": "愛知県",
+   "cap": 500000,
+   "start": "2026-03-31T15:00:00.000Z",
+   "end": "2027-01-31T14:59:00.000Z",
+   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYW3MAP",
+   "keyword": "ものづくり",
+   "cat": "設備・販路"
+  },
+  {
+   "id": "a0WJ200000CDYW4MAP",
+   "title": "岡崎ものづくり支援補助金（見本市等出展事業）",
+   "institution": "",
+   "area": "愛知県",
+   "cap": 300000,
+   "start": "2026-03-31T15:00:00.000Z",
+   "end": "2027-03-31T14:59:00.000Z",
+   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYW4MAP",
+   "keyword": "ものづくり",
+   "cat": "設備・販路"
+  },
+  {
+   "id": "a0WJ200000CDYW5MAP",
+   "title": "岡崎ものづくり支援補助金（知的財産権取得事業）",
+   "institution": "",
+   "area": "愛知県",
+   "cap": 300000,
+   "start": "2026-03-31T15:00:00.000Z",
+   "end": "2027-01-31T14:59:00.000Z",
+   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYW5MAP",
+   "keyword": "ものづくり",
+   "cat": "設備・販路"
+  },
+  {
+   "id": "a0WJ200000CDYW6MAP",
+   "title": "岡崎ものづくり支援補助金（プラットフォーム活用事業）",
+   "institution": "",
+   "area": "愛知県",
+   "cap": 500000,
+   "start": "2026-03-31T15:00:00.000Z",
+   "end": "2027-01-31T14:59:00.000Z",
+   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYW6MAP",
+   "keyword": "ものづくり",
+   "cat": "設備・販路"
+  },
+  {
+   "id": "a0WJ200000CDYW7MAP",
+   "title": "岡崎ものづくり支援補助金（新製品共創事業）",
+   "institution": "",
+   "area": "愛知県",
+   "cap": 300000,
+   "start": "2026-03-31T15:00:00.000Z",
+   "end": "2027-01-31T14:59:00.000Z",
+   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYW7MAP",
+   "keyword": "ものづくり",
+   "cat": "設備・販路"
+  },
+  {
+   "id": "a0WJ200000CDYW9MAP",
+   "title": "岡崎市企業再投資促進奨励金（県連携）",
+   "institution": "",
+   "area": "愛知県",
+   "cap": 1000000000,
+   "start": "2026-03-31T15:00:00.000Z",
+   "end": "2027-03-31T14:59:00.000Z",
+   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYW9MAP",
+   "keyword": "ものづくり",
+   "cat": "設備・販路"
+  },
+  {
    "id": "a0WJ200000CDY1VMAX",
    "title": "【長野県茅野市】製造業等労務環境改善・競争力強化促進補助金",
    "institution": "",
@@ -226,18 +370,6 @@
    "start": "2026-04-27T00:00:00.000Z",
    "end": "2027-03-31T08:00:00.000Z",
    "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYUXMA5",
-   "keyword": "設備投資",
-   "cat": "設備・販路"
-  },
-  {
-   "id": "a0WJ200000CDYW9MAP",
-   "title": "岡崎市企業再投資促進奨励金（県連携）",
-   "institution": "",
-   "area": "愛知県",
-   "cap": 1000000000,
-   "start": "2026-03-31T15:00:00.000Z",
-   "end": "2027-03-31T14:59:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYW9MAP",
    "keyword": "設備投資",
    "cat": "設備・販路"
   },
@@ -358,18 +490,6 @@
    "start": "2026-11-29T23:00:00.000Z",
    "end": "2027-02-26T14:59:00.000Z",
    "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDdemMAD",
-   "keyword": "施設整備",
-   "cat": "観光・宿泊"
-  },
-  {
-   "id": "a0WJ200000CDeRiMAL",
-   "title": "令和8年度_受動喫煙防止対策助成金",
-   "institution": "",
-   "area": "全国",
-   "cap": 1000000,
-   "start": "2026-09-30T15:00:00.000Z",
-   "end": "2027-01-31T14:59:00.000Z",
-   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDeRiMAL",
    "keyword": "施設整備",
    "cat": "観光・宿泊"
   },
@@ -21817,8 +21937,5 @@
    "firstSeen": "2026-12-17T18:27:55.345Z"
   }
  ],
- "errors": [
-  "宿泊: HTTP 400",
-  "ものづくり: HTTP 400"
- ]
+ "errors": []
 }
