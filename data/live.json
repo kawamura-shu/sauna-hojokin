@@ -1,5 +1,5 @@
 {
- "fetchedAt": 1797805588812,
+ "fetchedAt": 1797818980604,
  "items": [
   {
    "id": "a0WJ200000CDXjyMAH",
@@ -586,6 +586,18 @@
    "start": "2026-11-29T23:00:00.000Z",
    "end": "2027-02-26T14:59:00.000Z",
    "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004RG4nUAG",
+   "keyword": "施設整備",
+   "cat": "観光・宿泊"
+  },
+  {
+   "id": "a0WfQ000004YQ93UAG",
+   "title": "【北海道旭川市】旭川市工業等振興促進条例に基づく助成等",
+   "institution": "",
+   "area": "北海道",
+   "cap": null,
+   "start": "2026-12-03T00:00:00.000Z",
+   "end": "2027-09-30T08:00:00.000Z",
+   "url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004YQ93UAG",
    "keyword": "施設整備",
    "cat": "観光・宿泊"
   },
