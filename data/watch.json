@@ -1,55 +1,55 @@
 {
   "https://shinjigyou-monodukuri.smrj.go.jp/": {
     "hash": "215d70cc2575d77e7024f68d73253a366a4532679f9baea5be218b95ff178c8a",
-    "checkedAt": "2026-12-22T21:59:54.139Z",
+    "checkedAt": "2026-12-23T02:24:28.645Z",
     "status": 200,
     "changedAt": "2026-12-22T08:57:24.196Z"
   },
   "https://shoryokuka.smrj.go.jp/ippan/": {
     "hash": "56f2833335678a68bb7665a0ab2fbd6d47b6cf58bcd04b9b3b384299b4100659",
-    "checkedAt": "2026-12-22T21:59:55.833Z",
+    "checkedAt": "2026-12-23T02:24:29.859Z",
     "status": 200,
     "changedAt": "2026-12-22T08:57:25.908Z"
   },
   "https://www.chusho.meti.go.jp/koukai/hojyokin/kobo.html": {
     "hash": "44bb118272f06a3d5a35eeb4f8adfc255e2371b2a314d66231fcd7b83643d33e",
-    "checkedAt": "2026-12-22T21:59:57.020Z",
+    "checkedAt": "2026-12-23T02:24:30.974Z",
     "status": 403,
     "changedAt": null
   },
   "https://www.mlit.go.jp/kankocho/kobo06_00072.html": {
     "hash": "c564c3f25e032e58fd32b0647e2f0b4f06f0f2418b0de5b60fc0cfb498542cc2",
-    "checkedAt": "2026-12-22T22:00:00.757Z",
+    "checkedAt": "2026-12-23T02:24:35.951Z",
     "status": 200,
     "changedAt": null
   },
   "https://biz.stayway.jp/?p=84737": {
     "hash": "96d24d57b0a11053c9c6a59db0cdf55ecea585be90f657b256651f49a8c03d0a",
-    "checkedAt": "2026-12-22T22:00:04.253Z",
+    "checkedAt": "2026-12-23T02:24:39.776Z",
     "status": 200,
     "changedAt": "2026-12-21T08:58:15.014Z"
   },
   "https://www.pref.tottori.lg.jp/304490.htm": {
     "hash": "e24b5e0add5600892cb104781f2c6aaf99d8d59a5d33c70143cbae4e1f420163",
-    "checkedAt": "2026-12-22T22:00:05.628Z",
+    "checkedAt": "2026-12-23T02:24:41.211Z",
     "status": 200,
     "changedAt": "2026-12-22T01:28:26.654Z"
   },
   "https://web.pref.hyogo.lg.jp/kf14/koushuuyokujou_hojor8.html": {
     "hash": "a9ee70fed89922aa1d5be85fbd33be4a627fae19b7d26b74dcebf83f1acbb3b6",
-    "checkedAt": "2026-12-22T22:00:07.436Z",
+    "checkedAt": "2026-12-23T02:24:43.256Z",
     "status": 200,
     "changedAt": "2026-12-10T05:47:41.559Z"
   },
   "https://www.pref.kyoto.jp/seikatsu/news/yokujo_hojo.html": {
     "hash": "af932615165d135c395dc2795433b75762e8e8d7fa713514f8f7ea9f2f3877f2",
-    "checkedAt": "2026-12-22T22:00:09.225Z",
+    "checkedAt": "2026-12-23T02:24:45.583Z",
     "status": 200,
     "changedAt": null
   },
   "https://www.pref.tottori.lg.jp/311624.htm": {
     "hash": "bc64309a6ce566d1a5bb9ca98fc1030e40a704a1b4a915055decc6b0af2a338a",
-    "checkedAt": "2026-12-22T21:59:59.449Z",
+    "checkedAt": "2026-12-23T02:24:34.416Z",
     "status": 200,
     "changedAt": "2026-12-22T01:28:19.820Z"
   }
